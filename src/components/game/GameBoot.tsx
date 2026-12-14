@@ -162,11 +162,14 @@ export function GameBoot({
         style={{ background: "linear-gradient(90deg, rgba(7,7,10,0.92) 0%, rgba(7,7,10,0.55) 45%, rgba(7,7,10,0.15) 75%)" }}
       >
         <div className="flex items-start justify-between gap-4">
-          <p className={`${mono} text-muted flex items-center gap-2 text-[0.62rem]`}>
-            <span className="bg-accent h-1.5 w-1.5 rounded-full" /> Season 2026 · Kit 17
+          <p className={`${mono} text-muted flex items-center gap-2 text-[0.62rem] whitespace-nowrap`}>
+            <span className="bg-accent h-1.5 w-1.5 rounded-full" /> Season 2026<span className="hidden sm:inline"> · Kit 17</span>
           </p>
-          <Link href="/portfolio" className={`${mono} text-muted hover:text-accent flex items-center gap-2 text-[0.62rem] transition-colors`}>
-            Skip the game <ArrowRight className="h-3 w-3" />
+          <Link
+            href="/portfolio"
+            className={`${mono} text-muted hover:text-accent flex items-center gap-2 text-[0.62rem] whitespace-nowrap transition-colors`}
+          >
+            Skip to portfolio <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
 
@@ -199,6 +202,12 @@ export function GameBoot({
                   <BallIcon className="h-5 w-5" />
                 </span>
               </button>
+              <Link
+                href="/portfolio"
+                className="border-line-strong hover:border-accent hover:text-accent inline-flex h-14 items-center gap-2 rounded-full border px-5 text-sm transition-colors"
+              >
+                View portfolio <ArrowRight className="h-4 w-4" />
+              </Link>
               <button
                 onClick={onMute}
                 aria-pressed={!muted}
@@ -288,6 +297,15 @@ export function GameBoot({
 
       {/* ------------------------------------------------- loader */}
       <div data-blackout className="bg-bg absolute inset-0 grid place-items-center overflow-y-auto p-5">
+        {/* Nobody sent this link should have to wait for a stadium to load.
+            Same words, same spot as the title screen's link, so the two
+            cross-fade into one. */}
+        <Link
+          href="/portfolio"
+          className={`${mono} text-muted hover:text-accent absolute top-5 right-5 flex items-center gap-2 text-[0.62rem] whitespace-nowrap transition-colors sm:top-10 sm:right-10`}
+        >
+          Skip to portfolio <ArrowRight className="h-3 w-3" />
+        </Link>
         <div data-loader className="w-[min(28rem,100%)]">
           <p className={`${mono} text-faint text-center text-[0.6rem]`}>The portfolio match</p>
           <p className="font-display mt-2 text-center text-4xl font-medium tracking-[-0.04em] sm:text-5xl">

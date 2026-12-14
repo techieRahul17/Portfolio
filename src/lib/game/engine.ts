@@ -457,24 +457,26 @@ export async function createGame(canvas: HTMLCanvasElement, config: GameConfig) 
     for (const d of deferred.splice(0)) reveal(d.id, d.at, true);
   }
 
+  /** The live readout for the mission zone you're standing in. */
   function challengeText(): { id: ChallengeId; text: string } | null {
     if (!started) return null;
-    if (expRun) return { id: "experience", text: `${(playTime - expRun.start).toFixed(1)}s · gate ${expRun.next}/3` };
-    if (orbRun !== null) {
-      const got = world.orbs.filter((o) => o.taken).length;
-      return { id: "skills", text: `${(playTime - orbRun).toFixed(1)}s · ${got}/${world.orbs.length} orbs` };
-    }
     switch (snap.zone) {
       case "about":
         return { id: "about", text: `${aboutShots} ${aboutShots === 1 ? "shot" : "shots"} taken` };
+      case "experience":
+        return {
+          id: "experience",
+          text: expRun ? `${(playTime - expRun.start).toFixed(1)}s · gate ${expRun.next}/3` : "Clock starts on your first touch",
+        };
       case "work":
         return { id: "work", text: `${workRun.hits.size}/4 hit · ${workRun.shots} ${workRun.shots === 1 ? "shot" : "shots"}` };
+      case "skills": {
+        if (orbRun === null) return { id: "skills", text: "Clock starts on the first orb" };
+        const got = world.orbs.filter((o) => o.taken).length;
+        return { id: "skills", text: `${(playTime - orbRun).toFixed(1)}s · ${got}/${world.orbs.length} orbs` };
+      }
       case "trophies":
         return { id: "trophies", text: `${shootOut.goals}/4 goals · ${shootOut.saves} saved` };
-      case "experience":
-        return { id: "experience", text: "Clock starts on your first touch" };
-      case "skills":
-        return { id: "skills", text: "Clock starts on the first orb" };
     }
     return null;
   }
@@ -974,7 +976,8 @@ export async function createGame(canvas: HTMLCanvasElement, config: GameConfig) 
         const fromHome = Math.hypot(b.pos.x - b.home.x, b.pos.z - b.home.z);
         if (fromHome > 0.4 && fromHome < 3 && Math.hypot(b.vel.x, b.vel.z) > 1) expRun = { start: playTime, next: 0 };
       }
-      if (b === expBall && expRun && (b.resetIn > 0 || playTime - expRun.start > 40)) {
+      const offCourse = b.pos.x > b.home.x + 2 || Math.abs(b.pos.z - EXPERIENCE.z) > 7 || b.pos.x < EXPERIENCE.gates[2] - 6;
+      if (b === expBall && expRun && (b.resetIn > 0 || offCourse || playTime - expRun.start > 30)) {
         expRun = null;
         flushDeferred();
       }
@@ -1259,7 +1262,11 @@ export async function createGame(canvas: HTMLCanvasElement, config: GameConfig) 
     camera.aspect = w / h;
     camera.fov = portrait() ? 58 : 45;
     camera.updateProjectionMatrix();
+    // Resizing a canvas clears it to black; draw straight away so the next
+    // paint shows the scene, not an empty frame (window, pane or URL-bar resize).
+    if (looping) render();
   }
+  let looping = false;
   resize();
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
@@ -1273,7 +1280,11 @@ export async function createGame(canvas: HTMLCanvasElement, config: GameConfig) 
   // front synchronously (no warning, same result).
   compileInPieces()
     .then(warmUp)
-    .catch(() => !disposed && renderer.setAnimationLoop(frame));
+    .catch(() => {
+      if (disposed) return;
+      looping = true;
+      renderer.setAnimationLoop(frame);
+    });
 
   /**
    * Compile shaders one scene branch at a time, yielding in between, so a
@@ -1357,6 +1368,7 @@ export async function createGame(canvas: HTMLCanvasElement, config: GameConfig) 
     performance.measure("rvs:quality", "rvs:quality-start");
     if (disposed) return;
     timer.update();
+    looping = true;
     renderer.setAnimationLoop(frame);
   }
 
@@ -1554,6 +1566,7 @@ export async function createGame(canvas: HTMLCanvasElement, config: GameConfig) 
     dispose() {
       disposed = true;
       timer.dispose();
+      looping = false;
       renderer.setAnimationLoop(null);
       composer?.dispose();
       pins.dispose();

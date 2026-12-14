@@ -112,9 +112,9 @@ export function Hud({
   return (
     <div className="pointer-events-none absolute inset-0 z-10">
       {/* ---------------------------------------------------- top bar */}
-      <div className="flex items-start justify-between gap-3 p-3 sm:p-5">
+      <div className="flex items-start justify-between gap-2 p-3 sm:gap-3 sm:p-5">
         {/* player card */}
-        <div className="panel pointer-events-auto flex items-center gap-3 rounded-2xl py-2 pr-4 pl-2">
+        <div className="panel pointer-events-auto flex min-w-0 items-center gap-2 rounded-2xl py-2 pr-2.5 pl-2 sm:gap-3 sm:pr-4">
           <div className="relative h-12 w-12 shrink-0">
             <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90" aria-hidden>
               <circle cx="24" cy="24" r="21" fill="none" stroke="var(--line-strong)" strokeWidth="2.5" />
@@ -143,12 +143,12 @@ export function Hud({
             <p className={`${mono} text-faint mt-0.5 text-[0.55rem]`}>
               <span className="text-accent tabular-nums">
                 {got}/{total}
-              </span>{" "}
-              unlocked
+              </span>
+              <span className="hidden min-[400px]:inline"> unlocked</span>
             </p>
           </div>
           <span
-            className="border-line-strong ml-1 flex items-center gap-1 rounded-full border px-2 py-1 font-mono text-[0.6rem] tabular-nums"
+            className="border-line-strong flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 font-mono text-[0.6rem] tabular-nums"
             title="Golden stars"
           >
             <Star className="h-3 w-3 fill-[#ffd24a] text-[#ffd24a]" />
@@ -180,7 +180,7 @@ export function Hud({
         </div>
 
         {/* buttons */}
-        <div className="pointer-events-auto flex items-center gap-2">
+        <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <HudButton label={muted ? "Unmute (M)" : "Mute (M)"} onClick={onMute}>
             {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
           </HudButton>
@@ -216,8 +216,8 @@ export function Hud({
                 </span>
               )}
             </div>
-            <div className="px-4 pt-3 pb-4">
-              <p className="font-display text-lg leading-tight">{mission.name}</p>
+            <div className="px-3.5 pt-2.5 pb-3 sm:px-4 sm:pt-3 sm:pb-4">
+              <p className="font-display text-base leading-tight sm:text-lg">{mission.name}</p>
               <p className="text-muted mt-1 text-xs leading-relaxed">
                 {missionDone
                   ? challengeId && best !== "gold"
@@ -226,7 +226,7 @@ export function Hud({
                   : mission.task}
               </p>
               {challengeId && (
-                <div className="border-line mt-3 rounded-xl border px-3 py-2.5">
+                <div className="border-line mt-2.5 rounded-xl border px-3 py-2 sm:mt-3 sm:py-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <p className={`${mono} text-accent text-[0.55rem]`}>Challenge · {CHALLENGES[challengeId].title}</p>
                     <MedalIcon medal={best ?? "none"} className="h-5 w-4" />
@@ -234,10 +234,10 @@ export function Hud({
                   <p className="font-display mt-1 text-base leading-tight tabular-nums">
                     <span ref={challengeRef} />
                   </p>
-                  <p className="text-faint mt-1 text-[0.65rem]">{targetsLine(challengeId)}</p>
+                  <p className="text-faint mt-1 hidden text-[0.65rem] sm:block">{targetsLine(challengeId)}</p>
                 </div>
               )}
-              <div className="mt-3 flex gap-1">
+              <div className="mt-2.5 flex gap-1 sm:mt-3">
                 {mission.ids.map((id) => (
                   <span
                     key={id}
@@ -245,7 +245,7 @@ export function Hud({
                   />
                 ))}
               </div>
-              <p className={`${mono} text-faint mt-2 text-[0.55rem]`}>
+              <p className={`${mono} text-faint mt-2 hidden text-[0.55rem] sm:block`}>
                 {missionGot}/{mission.ids.length} unlocked
               </p>
             </div>
@@ -255,7 +255,7 @@ export function Hud({
 
       {/* ---------------------------------------------- mission briefing */}
       {brief && (
-        <div className="absolute inset-x-0 top-28 flex justify-center px-4 md:top-32">
+        <div className="absolute inset-x-0 top-52 flex justify-center px-4 sm:top-28 md:top-32">
           <div key={brief.key} className="panel w-[min(26rem,100%)] animate-[fadeUp_0.5s_var(--ease-out)] rounded-2xl p-5 text-center">
             <p className={`${mono} text-accent text-[0.55rem]`}>Mission briefing</p>
             <p className="font-display mt-1.5 text-2xl leading-tight tracking-[-0.02em]">{CHALLENGES[brief.id].title}</p>

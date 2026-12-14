@@ -139,7 +139,8 @@ export default async function ProjectPage({ params }: Props) {
               alt={project.title}
               fill
               sizes="100vw"
-              priority
+              loading="eager"
+              fetchPriority="high"
               className="object-cover"
             />
           ) : (

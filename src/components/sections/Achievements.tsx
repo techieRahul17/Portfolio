@@ -57,7 +57,7 @@ export function Achievements() {
                   <p className="text-muted group-hover:text-accent-ink text-sm transition-colors duration-500">
                     {item.project}
                   </p>
-                  <p className="text-faint group-hover:text-accent-ink/75 max-w-xs text-sm transition-colors duration-500">
+                  <p className="text-muted group-hover:text-accent-ink/75 max-w-xs text-sm transition-colors duration-500">
                     {item.detail}
                   </p>
                 </div>

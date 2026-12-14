@@ -1,6 +1,13 @@
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Magnetic } from "@/components/motion/Magnetic";
+import type { Metadata } from "next";
+import { profile } from "@/data/profile";
+
+export const metadata: Metadata = {
+  title: `Page not found — ${profile.name}`,
+  robots: { index: false },
+};
 
 export default function NotFound() {
   return (

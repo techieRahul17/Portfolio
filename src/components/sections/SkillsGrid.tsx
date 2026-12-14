@@ -4,8 +4,39 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Spotlight } from "@/components/motion/Spotlight";
 import { SkillGlobe } from "@/components/three/SkillGlobe";
 
-/** Every skill once, for the globe — the grouped list below stays the full record. */
-const globeItems = [...new Set(skills.flatMap((g) => g.items))];
+/**
+ * The headline skills, for the globe. Fifty-odd labels on one small sphere
+ * read as a tangle; two dozen stay legible. The grouped list beside it stays
+ * the full record.
+ */
+const GLOBE_PICKS = [
+  "Three.js",
+  "WebGL",
+  "GSAP",
+  "ScrollTrigger",
+  "Lenis",
+  "TypeScript",
+  "JavaScript",
+  "ReactJS",
+  "Next.js",
+  "React Native",
+  "Node.js",
+  "Tailwind CSS",
+  "WebRTC",
+  "WebSockets",
+  "Java",
+  "Spring Boot",
+  "Python",
+  "FastAPI",
+  "C++",
+  "AWS Lambda",
+  "AWS Bedrock",
+  "DynamoDB",
+  "MongoDB",
+  "MCP",
+];
+const all = new Set(skills.flatMap((g) => g.items));
+const globeItems = GLOBE_PICKS.filter((s) => all.has(s));
 
 /**
  * The toolkit, grouped rather than dumped. A sticky heading holds the left
@@ -30,7 +61,7 @@ export function SkillsGrid() {
                 }
                 lead="Honest list. Everything here has shipped something I'd be happy to walk through line by line."
               />
-              <div data-reveal className="mx-auto mt-8 max-w-[19rem] lg:mx-0">
+              <div data-reveal className="mx-auto mt-6 max-w-[22rem] lg:mx-0 lg:max-w-[min(24rem,calc(100svh-31rem))]">
                 <SkillGlobe items={globeItems} />
                 <p className="text-faint mt-2 text-center font-mono text-[0.6rem] tracking-[0.25em] uppercase">
                   Drag to spin

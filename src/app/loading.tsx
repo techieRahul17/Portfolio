@@ -1,7 +1,24 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 
-/** Shown while a route's server components stream in. */
+/**
+ * Shown while a route's server components stream in.
+ *
+ * The game at "/" gets a plain screen in the loader's own colour, so the
+ * hand-off to the game is seamless — a skeleton of grey blocks there would
+ * flash before the black loader and read as flicker.
+ */
 export default function Loading() {
+  const pathname = usePathname();
+
+  if (pathname === "/") {
+    // Exactly the game loader's background, nothing on it: when the game's
+    // own loader mounts, nothing moves, nothing flashes.
+    return <div className="bg-bg fixed inset-0 z-[60]" aria-busy="true" aria-label="Loading the game" />;
+  }
+
   return (
     <Container size="wide" className="pt-[calc(var(--nav-h)+4rem)] pb-24">
       <div className="animate-pulse">

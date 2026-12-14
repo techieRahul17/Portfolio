@@ -21,10 +21,10 @@ export function Intro() {
             </p>
 
             <ScrollText className="font-display mt-8 text-[clamp(1.5rem,3.4vw,2.75rem)] leading-[1.22] tracking-[-0.025em]">
-              I&apos;m a frontend developer who builds in three dimensions — Three.js scenes, GSAP
-              choreography and interfaces that react to you. Underneath, I&apos;m a CSE undergrad at
-              SSN who likes measurable wins, like the MCP tooling I built at Amazon that turned an
-              eleven-day investigation into a two-minute query.
+              I&apos;m a frontend developer who builds in three dimensions — Three.js scenes,
+              GSAP choreography and interfaces that react to you. Underneath, I&apos;m a CSE
+              undergrad at SSN who likes measurable wins, like the MCP tooling I built at
+              Amazon that turned an eleven-day investigation into a two-minute query.
             </ScrollText>
 
             <div data-reveal className="mt-10">
@@ -49,6 +49,7 @@ export function Intro() {
                   alt={profile.name}
                   fill
                   sizes="(min-width: 1024px) 33vw, 100vw"
+                  loading="eager"
                   className="object-cover grayscale transition-all duration-700 group-hover:scale-[1.04] group-hover:grayscale-0"
                 />
                 <div
@@ -77,16 +78,26 @@ export function Intro() {
           className="border-line mt-20 grid grid-cols-2 gap-px border-t lg:grid-cols-4"
         >
           {stats.map((s) => (
-            <div key={s.label} className="group border-line relative border-b pt-8 pb-8 lg:border-b-0">
+            <div
+              key={s.label}
+              className="group border-line relative border-b pt-8 pb-8 lg:border-b-0"
+            >
               <span
                 aria-hidden
                 className="bg-accent absolute top-0 left-0 h-px w-0 transition-[width] duration-700 group-hover:w-full"
               />
               <dd className="font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-none tracking-[-0.03em] tabular-nums">
                 <span data-counter={s.value} data-decimals={s.decimals}>
-                  0
+                  {s.value.toLocaleString("en-US", {
+                    minimumFractionDigits: s.decimals,
+                    maximumFractionDigits: s.decimals,
+                  })}
                 </span>
-                <span className="text-accent text-[0.45em] align-super">{s.suffix}</span>
+                <span
+                  className={`text-accent ${s.suffix.length > 2 ? "ml-1 align-baseline text-[0.4em] whitespace-nowrap" : "align-super text-[0.45em]"}`}
+                >
+                  {s.suffix}
+                </span>
               </dd>
               <dt className="mt-4">
                 <span className="block text-sm font-medium">{s.label}</span>

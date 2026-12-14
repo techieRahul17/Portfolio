@@ -114,6 +114,9 @@ export function Animator() {
         const target = Number(el.dataset.counter) || 0;
         const decimals = Number(el.dataset.decimals) || 0;
         const obj = { v: 0 };
+        // The real figure is server-rendered (crawlers, link previews, reduced
+        // motion); it only drops to zero while the count-up is armed.
+        el.textContent = "0";
 
         gsap.to(obj, {
           v: target,

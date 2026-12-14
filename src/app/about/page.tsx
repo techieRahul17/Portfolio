@@ -56,7 +56,8 @@ export default function AboutPage() {
                   alt={profile.name}
                   fill
                   sizes="(min-width: 1024px) 30vw, 100vw"
-                  priority
+                  loading="eager"
+                  fetchPriority="high"
                   className="object-cover grayscale transition-all duration-700 group-hover:grayscale-0"
                 />
                 <div
@@ -76,7 +77,11 @@ export default function AboutPage() {
 
               <div className="mt-10 space-y-6">
                 {profile.bio.slice(1).map((para) => (
-                  <p key={para.slice(0, 24)} data-reveal className="text-muted leading-relaxed">
+                  <p
+                    key={para.slice(0, 24)}
+                    data-reveal
+                    className="text-muted leading-relaxed"
+                  >
                     {para}
                   </p>
                 ))}
@@ -102,9 +107,16 @@ export default function AboutPage() {
                   <div key={s.label}>
                     <dd className="font-display text-3xl leading-none tabular-nums">
                       <span data-counter={s.value} data-decimals={s.decimals}>
-                        0
+                        {s.value.toLocaleString("en-US", {
+                          minimumFractionDigits: s.decimals,
+                          maximumFractionDigits: s.decimals,
+                        })}
                       </span>
-                      <span className="text-accent align-super text-[0.5em]">{s.suffix}</span>
+                      <span
+                        className={`text-accent ${s.suffix.length > 2 ? "ml-1 align-baseline text-[0.4em] whitespace-nowrap" : "align-super text-[0.5em]"}`}
+                      >
+                        {s.suffix}
+                      </span>
                     </dd>
                     <dt className="text-faint mt-3 font-mono text-[0.62rem] tracking-[0.18em] uppercase">
                       {s.label}
